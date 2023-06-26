@@ -1,6 +1,6 @@
 # Introduction
 * [Typesense](https://github.com/percipioglobal/craft-typesense/wiki/Home)
-* [README](https://github.com/percipioglobal/craft-typesense/wiki/About)
+* [README](https://github.com/percipioglobal/craft-typesense)
 
 
 # Configuration
