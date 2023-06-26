@@ -1,5 +1,5 @@
 # Introduction
-* [Typesense](https://github.com/percipioglobal/craft-typesense/wiki/Typesense)
+* [Typesense](https://github.com/percipioglobal/craft-typesense/wiki/Home)
 * [README](https://github.com/percipioglobal/craft-typesense/wiki/About)
 
 
