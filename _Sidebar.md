@@ -1,12 +1,12 @@
 # Introduction
-[Craft Typesense](https://github.com/percipioglobal/craft-typesense/wiki/Craft-Typesense)
-[README](https://github.com/percipioglobal/craft-typesense/wiki/About)
+- [Craft Typesense](https://github.com/percipioglobal/craft-typesense/wiki/Craft-Typesense)
+- [README](https://github.com/percipioglobal/craft-typesense/wiki/About)
 
 # Configuration
-[Setup](https://github.com/percipioglobal/craft-typesense/wiki/Setup)
+- [Setup](https://github.com/percipioglobal/craft-typesense/wiki/Setup)
 
 # Collections
-[Typesense Collections](https://github.com/percipioglobal/craft-typesense/wiki/Collections)
+- [Typesense Collections](https://github.com/percipioglobal/craft-typesense/wiki/Collections)
 
 # Documents
-[Typesense Documents](https://github.com/percipioglobal/craft-typesense/wiki/Typesense-Documents)
+- [Typesense Documents](https://github.com/percipioglobal/craft-typesense/wiki/Typesense-Documents)
