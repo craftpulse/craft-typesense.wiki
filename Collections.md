@@ -72,3 +72,47 @@ Define which element from Craft CMS is used to provide the data. You can look up
 
 ## Criteria
 Define the query to fetch the data from within the Database. You can look at the Craft CMS documentation on how to fetch data from within PHP. You don’t have to define the ->all(), this is being handled within the plugin.
+
+## Event hooks
+Being able to do actions before / after documents are being synced or flushed. You can provide those with event hooks. There is a document array that's being sent within this event. Example below.
+
+Important is to have both the sync and flush on the CollectionsController and DefaultController.
+```
+// empty the documents when flushing the document manager via control panel
+Event::on(
+    CollectionsController::class,
+    CollectionsController::EVENT_BEFORE_FLUSH,
+    static function (DocumentEvent $event) {
+        // $event->document has al the information below:
+        /*
+            [
+                'index' => 'blog', // the name of the index on Typesense
+                'type' => 'Flush', // the action being done (can be Upsert as well)
+            ]
+        */
+    }
+);
+
+// empty the documents when flushing the document manager via console (cronjob)
+Event::on(
+    DefaultController::class,
+    DefaultController::EVENT_BEFORE_FLUSH,
+    static function (DocumentEvent $event) {
+        // $event->document has al the information below:
+        /*
+            [
+                'index' => 'blog', // the name of the index on Typesense
+                'type' => 'Flush', // the action being done (can be Upsert as well)
+            ]
+        */
+    }
+);
+```
+
+Different actions are:
+```
+CollectionsController::EVENT_BEFORE_FLUSH,
+CollectionsController::EVENT_BEFORE_SYNC,
+DefaultController::EVENT_BEFORE_FLUSH,
+DefaultController::EVENT_BEFORE_SYNC,
+```

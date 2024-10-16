@@ -31,3 +31,31 @@ By default, Craft CMS doesn’t fire an event after updating a status when a sch
 ```
 ./craft typesense/default/update-scheduled-posts
 ```
+
+## Event hooks
+Being able to do actions before / after documents are being upserted or deleted. You can provide those with event hooks. There is a document array that's being sent within this event. Example below.
+
+```
+Event::on(
+    DocumentsController::class,
+    DocumentsController::EVENT_AFTER_UPSERT,
+    static function (DocumentEvent $event) {
+        // $event->document has al the information below:
+        /*
+            [
+                'index' => 'blog', // the name of the index on Typesense
+                'type' => 'Delete', // the action being done (can be Upsert as well)
+                'id' => 123456, // the ID being set inside of the document schema (info being set from within the resolver)
+            ]
+        */
+    }
+);
+```
+
+Different actions are:
+```
+DocumentsController::EVENT_AFTER_DELETE,
+DocumentsController::EVENT_AFTER_UPSERT,
+DocumentsController::EVENT_BEFORE_DELETE,
+DocumentsController::EVENT_BEFORE_UPSERT,
+```
